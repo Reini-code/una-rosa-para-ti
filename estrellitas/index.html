@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1025">
+<meta name="robots" content="noindex,nofollow">
+<title>Un pedacito de cielo ✨</title>
+<style>
+:root{color-scheme:dark;--gold:#ffe3a0;--mint:#a8efda;--ink:#fcf7ec;--muted:#bec4db}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 22%,#253452 0,transparent 58%),radial-gradient(ellipse at 85% 90%,#24203f 0,transparent 55%),#090d20;color:var(--ink);font-family:Georgia,'Times New Roman',serif;text-align:center}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff0c2;opacity:.5;box-shadow:0 0 5px #ffedb7}
+main{width:min(100%,560px);margin:auto;padding:clamp(25px,5vw,48px) 20px max(24px,env(safe-area-inset-bottom));}
+.eyebrow{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(30px,7vw,46px);font-weight:400;line-height:1.12;margin:12px 0 10px;text-wrap:balance}
+.lead{font-size:15px;line-height:1.65;color:var(--muted);max-width:390px;margin:0 auto 16px}
+.moon{width:78px;height:78px;border-radius:50%;margin:30px auto;background:#ffe6a7;box-shadow:0 0 45px #ffdb8055;position:relative}
+.moon:after{content:'';position:absolute;inset:-7px -14px 12px 18px;border-radius:50%;background:#19243c}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:25px auto;max-width:380px}
+.countdown div{padding:14px 3px;border:1px solid #d2e5ff22;border-radius:15px;background:#c5e1ff0b}
+.countdown b{display:block;font:500 clamp(25px,6vw,36px)/1 system-ui;color:var(--gold);font-variant-numeric:tabular-nums}
+.countdown span{font:10px system-ui;color:var(--muted);display:block;margin-top:8px}
+#locked{padding-top:clamp(25px,12vh,120px)}
+.date{font:12px/1.6 system-ui;color:var(--muted)}
+.jar-wrap{width:min(290px,100%);margin:23px auto 16px;position:relative}
+.lid{height:25px;width:65%;margin:auto;border-radius:10px 10px 5px 5px;border:1px solid #f0d393a8;background:repeating-linear-gradient(90deg,#ffffff14 0 2px,transparent 2px 8px),linear-gradient(#d1aa69,#765230 75%,#ab8650);box-shadow:0 4px 12px #0005;position:relative;z-index:2}
+.neck{height:13px;width:61%;margin:auto;border:1px solid #c7f6ed77;border-bottom:0;background:#b1f0ef14}
+.jar{position:relative;border-radius:38px 38px 48px 48px;border:2px solid #c2f4ec8c;background:linear-gradient(100deg,#b8e8e917 0%,#c7fff105 25%,#91f4e90d 64%,#c0f2ee20 100%);box-shadow:inset 5px 0 10px #b7eee321,inset -4px -6px 13px #89e7d32e,0 15px 45px #0005,0 0 35px #b9f4d80d;overflow:hidden;padding:17px 13px 24px}
+.jar:before,.jar:after{content:'';position:absolute;pointer-events:none;border-radius:40px;z-index:2}
+.jar:before{left:8px;top:26px;width:5px;height:60%;background:linear-gradient(transparent,#d4fff56b,transparent)}
+.jar:after{right:10px;top:50px;width:2px;height:53%;background:#dcfff32b}
+.stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;position:relative;z-index:1}
+.star{appearance:none;border:0;background:transparent;padding:0;min-height:43px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.star span{display:block;font-size:27px;color:var(--gold);line-height:1;text-shadow:0 0 7px #ffce75,0 0 18px #ffe19b77;animation:float 3.8s ease-in-out infinite;animation-delay:var(--delay);transform-origin:center}
+.star:nth-child(3n) span{color:#a6f3dc;text-shadow:0 0 10px #74e5c8}
+.star.read span{color:#d7f6e9;text-shadow:none;opacity:.4;animation:none;font-size:23px}
+.star:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@keyframes float{0%,100%{transform:translateY(2px) rotate(-7deg)}50%{transform:translateY(-4px) rotate(7deg)}}
+.jar-label{font:10px/1.5 system-ui;letter-spacing:.18em;color:#e4f7ef;position:absolute;bottom:6px;left:0;right:0;pointer-events:none}
+.progress-text{font:12px system-ui;color:var(--muted);margin:12px 0 7px}
+.track{width:min(230px,90%);height:4px;border-radius:8px;background:#ffffff15;margin:0 auto 19px;overflow:hidden}
+.track div{height:100%;width:0;background:linear-gradient(90deg,#9be9cb,#ffe0a0);transition:width .35s}
+.pill{font:600 12px system-ui;color:var(--ink);border:1px solid #ffe5b15e;border-radius:30px;padding:12px 20px;background:#ffffff0c;cursor:pointer;touch-action:manipulation}
+.pill:hover{background:#ffffff19}
+.note{font:11px/1.7 system-ui;color:var(--muted);margin-top:20px}
+dialog{width:min(90vw,365px);max-height:85svh;overflow:auto;padding:28px 23px;color:var(--ink);background:linear-gradient(145deg,#253149,#161c32);border:1px solid #f2dba75e;border-radius:24px;box-shadow:0 20px 70px #0009;text-align:center}
+dialog[open]{animation:appear .22s ease-out}
+dialog::backdrop{background:#060919b8}
+@keyframes appear{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+.dialog-star{font-size:39px;color:var(--gold);text-shadow:0 0 18px #ffe1a577}
+#star-title{font:600 10px/1.6 system-ui;letter-spacing:.18em;color:var(--mint);text-transform:uppercase;margin:10px 0}
+#star-message{font-size:22px;line-height:1.55;margin:14px 0 24px}
+.final{margin:20px auto;padding:20px;border:1px solid #b5efd34d;border-radius:18px;background:#b7f2d90a;line-height:1.6}
+.final h2{font-weight:400;font-size:24px;color:var(--gold);margin:0 0 9px}
+.final p{font-size:16px;margin:0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main>
+<section id="locked">
+<div class="eyebrow">Un pequeño secreto del universo</div>
+<div class="moon" aria-hidden="true"></div>
+<h1>Las estrellas guardan una sorpresa</h1>
+<p class="lead">Hay un poquito de magia esperando por ti. Algunas cosas bonitas merecen llegar en su momento.</p>
+<div class="countdown" aria-label="Cuenta regresiva">
+<div><b id="days">--</b><span>DÍAS</span></div><div><b id="hours">--</b><span>HORAS</span></div><div><b id="mins">--</b><span>MINUTOS</span></div><div><b id="secs">--</b><span>SEGUNDOS</span></div>
+</div>
+<p class="date">Se abre el 8 de diciembre de 2026<br>a las 00:00 · hora de Guadalajara</p>
+</section>
+<section id="gift" hidden>
+<header>
+<div class="eyebrow">8 de diciembre · Tu día</div>
+<h1>Feliz cumpleaños, Esmeralda</h1>
+<p class="lead">Hoy quise regalarte un pedacito del cielo.<br>Hay 30 estrellitas aquí, y cada una guarda algo bonito para ti. Tócalas cuando quieras. ♡</p>
+</header>
+<div class="jar-wrap">
+<div class="lid" aria-hidden="true"></div><div class="neck" aria-hidden="true"></div>
+<div class="jar"><div class="stars" id="stars" aria-label="Treinta estrellas con mensajes"></div><div class="jar-label">UN PEDACITO DE CIELO</div></div>
+</div>
+<p class="progress-text" id="progress" aria-live="polite"></p>
+<div class="track" aria-hidden="true"><div id="bar"></div></div>
+<button class="pill" type="button" id="random">Sorpréndeme ✦</button>
+<section class="final" id="final" hidden>
+<h2>Y una última cosita...</h2>
+<p>Me alegra que nuestros caminos se hayan cruzado. Deseo que este nuevo año te encuentre rodeada de cariño, momentos bonitos y muchas razones para reír. Ojalá este pequeño regalo te haya robado al menos una sonrisa. Feliz vuelta al sol. ♡</p>
+</section>
+<p class="note">No tienes que abrirlas todas hoy.<br>Las estrellas también saben esperar.</p>
+</section>
+</main>
+<dialog id="letter" aria-labelledby="star-title" aria-describedby="star-message">
+<div class="dialog-star" aria-hidden="true">✦</div>
+<h2 id="star-title"></h2><p id="star-message"></p>
+<form method="dialog"><button class="pill">Guardar esta estrellita ♡</button></form>
+</dialog>
+<script>
+'use strict';
+const unlock=Date.parse('2026-12-08T00:00:00-06:00');
+const $=id=>document.getElementById(id);
+const messages=[
+'Que hoy te despiertes con una sonrisa y termines el día con otra aún más grande.',
+'Hay algo muy bonito en tu forma de ser. Ojalá nunca dejes de descubrirlo.',
+'Que este año te regale abrazos largos, risas inesperadas y días que quieras repetir.',
+'Por si hoy nadie te lo ha dicho: qué bonita es tu sonrisa.',
+'Que encuentres calma en los días ruidosos y alegría en las cosas pequeñas.',
+'No necesitas tener todo resuelto para disfrutar de lo bonito que hay hoy.',
+'Te deseo un cumpleaños lleno de pequeños momentos que se conviertan en grandes recuerdos.',
+'Si las sonrisas fueran estrellas, la tuya tendría su propia constelación.',
+'Que nunca te falte un buen café, una canción favorita y alguien con quien reír.',
+'Está bien ir despacito. Las cosas bonitas también florecen a su propio ritmo.',
+'Me gusta pensar que entre tantos millones de personas, la vida me permitió conocerte.',
+'Que hoy te consientan muchísimo, empezando por ti misma.',
+'Una estrellita extra para esos días en los que solo hace falta una cosita bonita.',
+'Que lleguen sorpresas de esas que hacen sonreír incluso antes de abrirlas.',
+'Que encuentres lugares, personas y momentos en los que puedas ser tú, sin filtros.',
+'No sé cuántas estrellas hay en el cielo, pero hoy estas treinta son tuyas.',
+'Que este nuevo año esté lleno de historias que te dé gusto contar.',
+'Hay días que se vuelven especiales por la compañía. Gracias por los momentos compartidos.',
+'Que tus sueños tengan espacio para crecer, incluso los más pequeñitos.',
+'Te deseo muchas carcajadas de esas que terminan doliendo en la pancita.',
+'Que siempre tengas permiso de descansar, disfrutar y hacer las cosas a tu manera.',
+'Si este regalito consiguió una sonrisa tuya, ya cumplió su misión.',
+'Que lo inesperado también te traiga cosas buenas.',
+'Una estrellita para recordar que mereces cariño, respeto y mucha ternura.',
+'Que hoy haya pastel rico, buenos deseos y cero prisas.',
+'Me pareces una persona muy especial. Quería que lo supieras, así de sencillo.',
+'Que cada vuelta al sol te acerque un poquito más a la vida que quieres.',
+'Que siempre haya una canción que te haga bailar, aunque sea a solas.',
+'Te mando un abracito virtual, de esos que no piden nada a cambio.',
+'Feliz cumpleaños, Esmeralda. Que la vida te sorprenda bonito. Esta última estrella va con mucho cariño.'
+];
+let seed=532;
+function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+const sky=document.createDocumentFragment();
+for(let i=0;i<55;i++){const dot=document.createElement('i');dot.style.left=(rng()*100).toFixed(2)+'%';dot.style.top=(rng()*100).toFixed(2)+'%';dot.style.opacity=(.18+rng()*.65).toFixed(2);sky.append(dot);}
+$('sky').append(sky);
+let read=new Set();
+const storageKey='sky-birthday-2026-v1';
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))read=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<messages.length));}catch(e){}
+const buttons=[];
+let started=false,timer=null;
+function refresh(){const n=read.size;$('progress').textContent=n+' de '+messages.length+' estrellitas descubiertas';$('bar').style.width=(100*n/messages.length)+'%';$('final').hidden=n!==messages.length;buttons.forEach((b,i)=>{b.classList.toggle('read',read.has(i));b.setAttribute('aria-label','Estrella '+(i+1)+(read.has(i)?', descubierta, volver a leer':', abrir mensaje'));});}
+function openStar(i){if(!started)return;read.add(i);try{localStorage.setItem(storageKey,JSON.stringify([...read]));}catch(e){}refresh();$('star-title').textContent='Estrellita '+String(i+1).padStart(2,'0')+' de '+messages.length;$('star-message').textContent=messages[i];const d=$('letter');if(!d.open)d.showModal();}
+function startGift(){if(started)return;started=true;if(timer!==null)clearInterval(timer);$('locked').hidden=true;$('gift').hidden=false;const fragment=document.createDocumentFragment();messages.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='star';const s=document.createElement('span');s.textContent='✦';s.setAttribute('aria-hidden','true');s.style.setProperty('--delay',(-rng()*4).toFixed(2)+'s');b.append(s);b.addEventListener('click',()=>openStar(i));buttons.push(b);fragment.append(b);});$('stars').append(fragment);refresh();}
+$('random').addEventListener('click',()=>{const left=messages.map((_,i)=>i).filter(i=>!read.has(i));const pool=left.length?left:messages.map((_,i)=>i);openStar(pool[Math.floor(Math.random()*pool.length)]);});
+function tick(){const ms=unlock-Date.now();if(ms<=0){startGift();return;}let n=Math.ceil(ms/1000);$('days').textContent=String(Math.floor(n/86400)).padStart(2,'0');$('hours').textContent=String(Math.floor(n%86400/3600)).padStart(2,'0');$('mins').textContent=String(Math.floor(n%3600/60)).padStart(2,'0');$('secs').textContent=String(n%60).padStart(2,'0');}
+tick();if(!started)timer=setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!started)tick();});
+</script>
+</body>
+</html>
